@@ -1,0 +1,96 @@
+"""Build the public downloads from the editable kit using only Python's standard library."""
+from pathlib import Path
+import csv, io, json, re, zipfile, sys
+ROOT=Path(__file__).resolve().parents[1]
+BASE='https://github.com/vanteliralabs/service-business-agents'
+RAW=BASE+'/raw/refs/heads/main/downloads/'
+DEST=ROOT/'downloads'
+DEST.mkdir(exist_ok=True)
+CHECK='--check' in sys.argv
+def read(name):return (ROOT/name).read_text(encoding='utf-8-sig')
+def emit(name,contents):
+    if isinstance(contents,str): contents=contents.encode('utf-8')
+    path=ROOT/name
+    if CHECK:
+        if not path.is_file() or path.read_bytes()!=contents:raise SystemExit('Rebuild '+str(path.relative_to(ROOT)))
+    else: path.write_bytes(contents)
+ids=[f'{i:02d}' for i in range(1,13)]
+rows=list(csv.reader(io.StringIO(read('templates/Functions.csv'))))
+assert [r[0] for r in rows[1:]]==ids
+assert all(len(r)==len(rows[0]) for r in rows)
+def parse(name):
+    data=read('practice/'+name+'.md')
+    pieces=re.split(r'(?m)(?=^## )',data)
+    assert len(pieces)==14
+    assert [x[3:5] for x in pieces[1:-1]]==ids
+    return pieces[0],dict(zip(ids,pieces[1:-1])),pieces[-1]
+cases=parse('Cases')
+keys=parse('Answer-key')
+roles={}
+for row in rows[1:]:
+    n,label,reviewer,trigger,source,output,human,*_=row
+    path,=(ROOT/'roles').glob(n+'-*.md')
+    prompt=read(path)
+    assert all(label in item for item in [prompt,cases[1][n],keys[1][n]])
+    assert 'Never send' in prompt and 'COULD NOT CHECK' in prompt
+    assert 'Practice only.' in cases[1][n] and 'Practice only.' not in prompt
+    roles[n]=dict(id=n,name=label,trigger=trigger,task=output,human=human,slug=path.stem,role=prompt,
+        case=cases[1][n].strip()+'\n',key=keys[1][n].strip()+'\n')
+main_files=['START-HERE.md','SETUP.md','Workspace.md','Business-setup.md','Service-Business-Workbook.pdf','Set-Me-Up.txt','practice/One-job.md','practice/Cases.md','practice/Answer-key.md']
+common=['templates/'+i for i in ['Agent-register.csv','My-setup.md','Open-items.csv','Procedure-and-tests.md','Run-log.csv','Decision-log.csv']]
+full=main_files+common+['templates/'+i for i in ['Functions.csv','Jobs.csv','Work-and-billing.csv']]+['roles/'+r['slug']+'.md' for r in roles.values()]
+assert all((ROOT/p).is_file() for p in full)
+one_guide="""# Your selected service business agents
+
+Start with one job. Open Markdown files in a text editor. These files are instructions for an AI assistant and templates for a person to use privately.
+
+## Your selection
+
+{items}
+
+## Set up one role
+
+1. Open the matching file in the roles folder. Copy its contents into a fresh approved chat with tools and connections off. Each role works independently.
+2. Paste only that role’s fictional practice block from practice/Cases.md into the next message. Keep the answer key out of the chat.
+3. Check the result against practice/Answer-key.md yourself. Repeat with a missing source, a duplicate and a conflicting approval. Fix any errors before using the role.
+4. Start a fresh private chat with the same instructions and say “Set me up one question at a time.” Save the approved settings in your private copy of templates/My-setup.md.
+5. Fill in the procedure, name the reviewer, and note the version in the agent register. A person decides what to do, records the result, and passes the evidence to the next person. If a role is missing, keep that step manual.
+6. Try one approved, sanitized example. Compare the outcome with the manual check. Log the time and unresolved IDs. Repeat these steps separately for each selected role.
+
+Leave connections off. Keep client data and filled templates private. The files do not create background tasks, send messages, book work, approve anything or move money.
+
+[Browse the full kit]("""+BASE+""") · [Get the complete setup]("""+RAW+"""all-roles.zip)
+"""
+def package(stem,files):
+    result=io.BytesIO()
+    with zipfile.ZipFile(result,'w') as z:
+        for filename,content in sorted(files.items()):
+            entry=zipfile.ZipInfo('service-business-'+stem+'/'+filename,date_time=(2026,1,1,0,0,0))
+            entry.compress_type=zipfile.ZIP_STORED
+            entry.external_attr=0o100644<<16
+            z.writestr(entry,content)
+    with zipfile.ZipFile(result) as z:assert z.testzip() is None
+    emit('downloads/'+stem+'.zip',result.getvalue())
+package('all-roles',{f:(ROOT/f).read_bytes() for f in full})
+for n,r in roles.items():
+    files={f:read(f) for f in common}
+    files['START-HERE.md']=one_guide.replace('{items}','- '+n+' · '+r['name']+' — '+r['task'])
+    files['roles/'+r['slug']+'.md']=r['role']
+    files['practice/Cases.md']=cases[0]+r['case']+'\n'+cases[2]
+    files['practice/Answer-key.md']=keys[0]+r['key']+'\n'+keys[2]
+    package(r['slug'],files)
+data={'roles':list(roles.values()),'common':{f:read(f) for f in common},'guide':one_guide,
+      'practice':[cases[0],cases[2],keys[0],keys[2]]}
+encoded=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+picker=read('tools/picker.html').replace('%%DATA%%',encoded)
+package('picker',{'Choose-agents.html':picker})
+lines=['| Role | What it helps you do | Get this role |','|---|---|---|']
+for n,r in roles.items():
+    lines.append(f"| [{n} · {r['name']}](roles/{r['slug']}.md) | {r['task']} | [Download ZIP]({RAW}{r['slug']}.zip) |")
+emit('README.md',read('tools/README.template.md').replace('%%ROLES%%','\n'.join(lines)).replace('%%RAW%%',RAW))
+assert {p.name for p in DEST.iterdir()}=={r['slug']+'.zip' for r in roles.values()}|{'all-roles.zip','picker.zip'}
+for p in [ROOT/'README.md']+[ROOT/f for f in full if f.endswith('.md')]:
+    for link in re.findall(r'\]\(([^)]+)\)',read(p)):
+        if link.startswith(RAW):assert (DEST/link.split('/')[-1]).is_file()
+        elif not link.startswith(('https:', '#')):assert (p.parent/link).is_file(),(p,link)
+print('Checked 12 independent roles, full kit, offline picker and links.')

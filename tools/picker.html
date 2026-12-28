@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Choose your service business agents</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6f3;color:#390f21;font:16px/1.5 system-ui,sans-serif}header{background:#390f21;color:white}
+.wrap{max-width:1060px;padding:0 28px;margin:auto}header .wrap{padding-top:32px;padding-bottom:35px}
+.eyebrow,.num{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.5px;color:#a3332b}
+.eyebrow{color:#ff9a85}h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.045em;margin:20px 0 12px}
+p{margin:0 0 8px}header p{max-width:670px;color:#fae9e4}
+main.wrap{padding-bottom:135px}.tools{display:flex;gap:8px;flex-wrap:wrap;padding:24px 0 18px;align-items:center}
+button{font:inherit;font-size:14px;font-weight:600;color:inherit;cursor:pointer;border:1px solid #d4c6c6;background:#fff;padding:9px 14px;border-radius:24px}
+button:hover{background:#ffe4dc}button:focus-visible,label:focus-within{outline:3px solid #c64e3f;outline-offset:2px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+label{background:#fff;display:block;padding:17px 18px 15px;cursor:pointer;border:1px solid #dfd3d4;border-radius:12px}
+label:hover{border-color:#a9372e}label:has(:checked){background:#ffede6;box-shadow:inset 0 0 0 1px #af3a2e;border-color:#af3a2e}
+input{float:right;accent-color:#80212e;width:21px;height:21px;margin:0 0 0 4px}
+strong{display:block;font-size:17px;line-height:1.2;margin:11px 0 6px;letter-spacing:-.02em}
+.task,.review{display:block;color:#5c4650;font-size:14px}.review{font-size:12.5px;margin-top:11px;padding-top:9px;border-top:1px solid #e6d9d8}
+aside{padding:19px 0;font-size:14px;color:#55434c}a{color:#902d2b}footer{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ded1d0;box-shadow:0 -5px 15px #390f2108}footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+#save{background:#390f21;color:#fff;border:0;padding:13px 24px;font-size:16px}#save:hover{background:#63203d}#save:disabled{background:#ded3d6;color:#654f58;cursor:default}#count{font-size:16px;font-weight:bold}#status{font-size:13px;color:#64525a}noscript{display:block;padding:22px}
+@media(max-width:860px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:590px){.wrap{padding-left:17px;padding-right:17px}#grid{grid-template-columns:1fr}.tools{padding-top:18px}button{font-size:13px;padding:8px 10px}#save{padding:11px 15px;font-size:14px;flex-shrink:0}#count{font-size:14px}#status{font-size:12px}.review{margin-top:7px;padding-top:6px}header .wrap{padding-top:21px;padding-bottom:20px}main.wrap{padding-bottom:170px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">SERVICE BUSINESS &nbsp; / &nbsp; AGENT KIT</div>
+<h1>Choose your agents</h1>
+<p>Pick one role, combine a few or select all 12. Each comes with instructions, a fictional case and a separate answer key. Your ZIP is built on this device.</p>
+</div></header>
+<main class="wrap">
+<noscript>Open the downloaded file in a browser with JavaScript enabled, or use the individual ZIP links in the <a href="https://github.com/vanteliralabs/service-business-agents">repository</a>.</noscript>
+<div class="tools" aria-label="Choose a starting set">
+<button data-set="all">Select all</button><button data-set="03 05 11">Plan visits</button><button data-set="04 06 08">Quote to invoice</button><button data-set="08 09 10">Review finances</button><button data-set="">Clear</button>
+</div>
+<div id="grid" role="group" aria-label="Available roles"></div>
+<aside><p><b>After downloading</b> &nbsp; Unzip your file and open START-HERE.md in a text editor. Try one fictional case in a fresh AI chat with tools off. No accounts are connected or changed.</p>
+<p>For the workbook and full business setup, <a href="https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/all-roles.zip">download the complete kit</a> when online.</p></aside>
+</main>
+<footer><div class="wrap"><div aria-live="polite"><div id="count">0 of 12 selected</div><div id="status">Choose at least one role.</div></div><button id="save" disabled>Save my ZIP</button></div></footer>
+<script id="kit" type="application/json">%%DATA%%</script>
+<script>
+'use strict';
+const kit=JSON.parse(document.querySelector('#kit').textContent);
+const byId=id=>document.getElementById(id);
+const boxes=kit.roles.map(role=>{
+ const card=document.createElement('label'),box=document.createElement('input');
+ box.type='checkbox';box.value=role.id;box.setAttribute('aria-label',role.name);
+ card.append(box);
+ for(const [tag,style,content] of [['span','num',role.id],['strong','',role.name],['span','task',role.task],['span','review',role.human]]){
+   const el=document.createElement(tag);el.className=style;el.textContent=content;card.append(el);
+ }
+ byId('grid').append(card);return box;
+});
+function selected(){return kit.roles.filter((r,i)=>boxes[i].checked)}
+function refresh(){
+ const n=selected().length;
+ byId('count').textContent=n+' of '+boxes.length+' selected';
+ byId('save').disabled=!n;
+ byId('status').textContent=n?'Includes practice cases and setup sheets.':'Choose at least one role.';
+}
+document.querySelectorAll('[data-set]').forEach(btn=>btn.addEventListener('click',()=>{
+ const set=btn.dataset.set.split(' ');
+ boxes.forEach(b=>b.checked=set.includes('all')||set.includes(b.value));refresh();
+}));
+byId('grid').addEventListener('change',refresh);
+refresh();
+// Uncompressed ZIP records keep this small offline tool independent of libraries.
+const encoder=new TextEncoder();
+function crc32(bytes){
+ let crc=0xffffffff;
+ for(const v of bytes){
+   crc^=v;
+   for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+ }
+ return (crc^0xffffffff)>>>0;
+}
+function header(...fields){
+ const bytes=[];
+ for(const [val,width] of fields)for(let i=0;i<width;i++)bytes.push((val>>>(8*i))&255);
+ return new Uint8Array(bytes);
+}
+function zip(files){
+ const local=[],central=[];let start=0,dirSize=0,count=0;
+ for(const [path,content] of Object.entries(files)){
+   const name=encoder.encode('my-service-agents/'+path),data=encoder.encode(content);
+   const info=[[20,2],[2048,2],[0,2],[0,2],[0x5c21,2],[crc32(data),4],[data.length,4],[data.length,4],[name.length,2],[0,2]];
+   const rec=header([0x04034b50,4],...info);
+   const cent=header([0x02014b50,4],[20,2],...info,[0,2],[0,2],[0,2],[0,4],[start,4]);
+   local.push(rec,name,data);central.push(cent,name);
+   start+=rec.length+name.length+data.length;dirSize+=cent.length+name.length;count++;
+ }
+ const end=header([0x06054b50,4],[0,2],[0,2],[count,2],[count,2],[dirSize,4],[start,4],[0,2]);
+ return new Blob([...local,...central,end],{type:'application/zip'});
+}
+byId('save').addEventListener('click',()=>{
+ const picked=selected();if(!picked.length)return;
+ const files={...kit.common};
+ files['START-HERE.md']=kit.guide.replace('{items}',picked.map(r=>'- '+r.id+' · '+r.name+' — '+r.task).join('\n'));
+ for(const r of picked)files['roles/'+r.slug+'.md']=r.role;
+ const [ch,ct,kh,kt]=kit.practice;
+ files['practice/Cases.md']=ch+picked.map(r=>r.case).join('\n')+'\n'+ct;
+ files['practice/Answer-key.md']=kh+picked.map(r=>r.key).join('\n')+'\n'+kt;
+ const a=document.createElement('a');a.href=URL.createObjectURL(zip(files));
+ a.download='service-agents-'+(picked.length===boxes.length?'all':picked.map(r=>r.id).join('-'))+'.zip';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ byId('status').textContent='Open START-HERE.md after unzipping.';
+});
+</script>
+</body>
+</html>

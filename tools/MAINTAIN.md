@@ -1,0 +1,10 @@
+# Maintain the kit
+
+The roles, practice files and templates at the repository root are the editable originals. The complete download includes the workbook, setup guide and shared files. Smaller downloads include only their selected roles, practice blocks and common templates.
+
+1. Edit the affected role, its matching numbered case and key, and the row in `templates/Functions.csv`. Keep the same two-digit ID. Use fictional evidence and preserve the human decision.
+2. Run `python3 tools/build.py` at the repository root with Python 3.9 or later. The script uses the standard library and writes README.md and the contents of downloads/. Edit the template in tools/ for README changes.
+3. Run `python3 tools/build.py --check`. Test one role, a mixed selection and the full download. Check the selected IDs, open the ZIP and confirm the workbook fields are blank. Test the practice case and a stopping case with a human reviewer.
+4. Review the changes and publish the sources and regenerated files together. Never commit completed settings, examples from real clients, private logs or credentials.
+
+The picker ZIP contains a single offline HTML file. It builds a ZIP in the browser without a server or external scripts. Its “Select all” gives the 12 role packs. Use the separate complete download for the business guides, full templates and workbook.
