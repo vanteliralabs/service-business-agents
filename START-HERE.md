@@ -28,4 +28,6 @@ Confirm your employer and client rules allow the chosen assistant and input. Use
 
 Choose one place for approved instructions. A private repository can hold versioned procedures, role files and fictional tests. A private workspace such as Notion can hold the index, owners and links to current records. A private folder and a spreadsheet also work. Link to one active copy. Keep private settings and work records out of any reusable kit. Have a person record decisions and save the next open list. Nothing in this download installs software, creates a schedule or connects a service.
 
-For a deeper receipt and invoice exercise, see [Meet Oscar, your bookkeeping agent](https://fdoacademy.com/free-resources/oscar-bookkeeper/). Role 09 is a short independent exercise. The full Oscar kit is separate.
+## Role 09 · Oscar, your bookkeeper
+
+Open [Oscar’s guide](oscar-bookkeeper/START-HERE.md) for the complete FDO Academy kit. It includes the same role instructions and Friday exercise as 09, plus a bookkeeping setup card and two CSV files. Use either the pasted example or the CSVs once. Keep the answer key out of the chat. Oscar checks evidence and prepares drafts. A human handles real actions.

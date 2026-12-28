@@ -101,7 +101,11 @@ byId('save').addEventListener('click',()=>{
  const picked=selected();if(!picked.length)return;
  const files={...kit.common};
  files['START-HERE.md']=kit.guide.replace('{items}',picked.map(r=>'- '+r.id+' · '+r.name+' — '+r.task).join('\n'));
- for(const r of picked)files['roles/'+r.slug+'.md']=r.role;
+ for(const r of picked){
+   files['roles/'+r.slug+'.md']=r.role;
+   if(r.extras)Object.assign(files,r.extras);
+ }
+ if(picked.some(r=>r.id==='09'))files['START-HERE.md']+=kit.oscarNote;
  const [ch,ct,kh,kt]=kit.practice;
  files['practice/Cases.md']=ch+picked.map(r=>r.case).join('\n')+'\n'+ct;
  files['practice/Answer-key.md']=kh+picked.map(r=>r.key).join('\n')+'\n'+kt;

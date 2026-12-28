@@ -25,7 +25,7 @@ Start by asking “What service do you sell, and what does the client get when y
 06  Delivery and quality | Find gaps before handoff | Lead signs off on the work
 07  Client care and renewal | Draft a response and flag changes | Lead owns the client promise
 08  Billing and collections | Find unbilled work and paid items | Reviewer issues or follows up
-09  Bookkeeping | List unmatched evidence | Bookkeeper handles entries
+09  Oscar · Bookkeeping | Check receipts and draft invoices | Bookkeeper handles entries
 10  Cash and revenue review | Separate cash from possible sales | Owner decides spending
 11  Team and admin | Find conflicts and missed promises | Lead assigns work and access
 12  Process improvement | Propose a rule and a test | Owner approves changes

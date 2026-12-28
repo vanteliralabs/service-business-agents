@@ -24,6 +24,23 @@ def parse(name):
     assert len(pieces)==14
     assert [x[3:5] for x in pieces[1:-1]]==ids
     return pieces[0],dict(zip(ids,pieces[1:-1])),pieces[-1]
+# Only these reviewed files from the standalone FDO Academy kit belong in public downloads.
+oscar_files=['oscar-bookkeeper/'+name for name in [
+    'START-HERE.md','Oscar.md','My-setup.md','practice/Friday.md',
+    'practice/Answer-key.md','practice/transactions.csv','practice/documents.csv']]
+with zipfile.ZipFile(DEST/'oscar-bookkeeper.zip') as src:
+    assert sorted(src.namelist())==sorted(oscar_files) and src.testzip() is None
+    for path in oscar_files:
+        (ROOT/path).parent.mkdir(exist_ok=True,parents=True)
+        emit(path,src.read(path))
+oscar={f:read(f) for f in oscar_files}
+emit('roles/09-receipt-review.md',oscar['oscar-bookkeeper/Oscar.md'])
+for sheet,source in [('Cases','Friday'),('Answer-key','Answer-key')]:
+    target='practice/'+sheet+'.md'
+    content=read(target)
+    nested=re.sub(r'^## ', '### ',oscar['oscar-bookkeeper/practice/'+source+'.md'].strip(),flags=re.M)
+    section='## 09 · Oscar · Bookkeeping\n\n'+nested+'\n\n'
+    emit(target,content[:content.index('## 09 ·')]+section+content[content.index('## 10 ·'):])
 cases=parse('Cases')
 keys=parse('Answer-key')
 roles={}
@@ -32,13 +49,17 @@ for row in rows[1:]:
     path,=(ROOT/'roles').glob(n+'-*.md')
     prompt=read(path)
     assert all(label in item for item in [prompt,cases[1][n],keys[1][n]])
-    assert 'Never send' in prompt and 'COULD NOT CHECK' in prompt
+    if n=='09':
+        assert 'Never post' in prompt and 'could not check' in prompt
+        assert 'No records changed. Nothing sent.' in prompt
+    else:
+        assert 'Never send' in prompt and 'COULD NOT CHECK' in prompt
     assert 'Practice only.' in cases[1][n] and 'Practice only.' not in prompt
     roles[n]=dict(id=n,name=label,trigger=trigger,task=output,human=human,slug=path.stem,role=prompt,
         case=cases[1][n].strip()+'\n',key=keys[1][n].strip()+'\n')
 main_files=['START-HERE.md','SETUP.md','Workspace.md','Business-setup.md','Service-Business-Workbook.pdf','Set-Me-Up.txt','practice/One-job.md','practice/Cases.md','practice/Answer-key.md']
 common=['templates/'+i for i in ['Agent-register.csv','My-setup.md','Open-items.csv','Procedure-and-tests.md','Run-log.csv','Decision-log.csv']]
-full=main_files+common+['templates/'+i for i in ['Functions.csv','Jobs.csv','Work-and-billing.csv']]+['roles/'+r['slug']+'.md' for r in roles.values()]
+full=main_files+oscar_files+common+['templates/'+i for i in ['Functions.csv','Jobs.csv','Work-and-billing.csv']]+['roles/'+r['slug']+'.md' for r in roles.values()]
 assert all((ROOT/p).is_file() for p in full)
 one_guide="""# Your selected service business agents
 
@@ -61,6 +82,11 @@ Leave connections off. Keep client data and filled templates private. The files 
 
 [Browse the full kit]("""+BASE+""") · [Get the complete setup]("""+RAW+"""all-roles.zip)
 """
+oscar_note="""
+## Oscar · Role 09
+
+Open [Oscar’s setup guide](oscar-bookkeeper/START-HERE.md) for the full bookkeeping kit, including a private settings card and two practice CSVs. Use the pasted Friday case or the CSVs once. The matching role file contains the same instructions.
+"""
 def package(stem,files):
     result=io.BytesIO()
     with zipfile.ZipFile(result,'w') as z:
@@ -74,12 +100,16 @@ def package(stem,files):
 package('all-roles',{f:(ROOT/f).read_bytes() for f in full})
 for n,r in roles.items():
     files={f:read(f) for f in common}
+    if n=='09':
+        files.update(oscar)
+        r['extras']=oscar
     files['START-HERE.md']=one_guide.replace('{items}','- '+n+' · '+r['name']+' — '+r['task'])
+    if n=='09': files['START-HERE.md']+=oscar_note
     files['roles/'+r['slug']+'.md']=r['role']
     files['practice/Cases.md']=cases[0]+r['case']+'\n'+cases[2]
     files['practice/Answer-key.md']=keys[0]+r['key']+'\n'+keys[2]
     package(r['slug'],files)
-data={'roles':list(roles.values()),'common':{f:read(f) for f in common},'guide':one_guide,
+data={'roles':list(roles.values()),'common':{f:read(f) for f in common},'guide':one_guide,'oscarNote':oscar_note,
       'practice':[cases[0],cases[2],keys[0],keys[2]]}
 encoded=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 picker=read('tools/picker.html').replace('%%DATA%%',encoded)
@@ -88,9 +118,9 @@ lines=['| Role | What it helps you do | Get this role |','|---|---|---|']
 for n,r in roles.items():
     lines.append(f"| [{n} · {r['name']}](roles/{r['slug']}.md) | {r['task']} | [Download ZIP]({RAW}{r['slug']}.zip) |")
 emit('README.md',read('tools/README.template.md').replace('%%ROLES%%','\n'.join(lines)).replace('%%RAW%%',RAW))
-assert {p.name for p in DEST.iterdir()}=={r['slug']+'.zip' for r in roles.values()}|{'all-roles.zip','picker.zip'}
+assert {p.name for p in DEST.iterdir()}=={r['slug']+'.zip' for r in roles.values()}|{'all-roles.zip','picker.zip','oscar-bookkeeper.zip'}
 for p in [ROOT/'README.md']+[ROOT/f for f in full if f.endswith('.md')]:
     for link in re.findall(r'\]\(([^)]+)\)',read(p)):
         if link.startswith(RAW):assert (DEST/link.split('/')[-1]).is_file()
         elif not link.startswith(('https:', '#')):assert (p.parent/link).is_file(),(p,link)
-print('Checked 12 independent roles, full kit, offline picker and links.')
+print('Checked 12 roles, standalone Oscar, full kit, offline picker and links.')

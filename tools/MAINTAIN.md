@@ -8,3 +8,9 @@ The roles, practice files and templates at the repository root are the editable 
 4. Review the changes and publish the sources and regenerated files together. Never commit completed settings, examples from real clients, private logs or credentials.
 
 The picker ZIP contains a single offline HTML file. It builds a ZIP in the browser without a server or external scripts. Its “Select all” gives the 12 role packs. Use the separate complete download for the business guides, full templates and workbook.
+
+## Oscar · Role 09
+
+The approved standalone Oscar archive in downloads/ is the source for this role. Inspect every file in a new edition for private data and confirm the intended release before replacing it. The build preserves the seven original files, mirrors Oscar.md to the existing role link, and inserts the Friday case and reviewer’s key in the shared practice guides. It bundles Oscar’s files only when role 09 is included. Do not edit the generated mirrors separately.
+
+Before releasing an update, compare the seven files with the standalone ZIP. Check the full kit, role 09 on its own, a mixed selection with Oscar and one without him. Confirm that the two CSVs still match the practice block.

@@ -33,8 +33,10 @@ These steps describe the whole setup. If you skip a role, put a person or your c
 | Work can begin | 05 Onboarding and 11 Coordination | Confirmed prerequisites, time window, assigned person and open issues |
 | Work is delivered | 06 Delivery and 07 Client care | Accepted work IDs and proof. Route extras to 04 before committing. |
 | The billing event occurs | 08 Billing | Eligible work or periods, draft and issued references, payment status |
-| The books are reviewed | 09 Bookkeeping and 10 Finance | Checked expenses, unresolved IDs, verified balances and next decision |
+| The books are reviewed | [09 Oscar](oscar-bookkeeper/START-HERE.md) and 10 Finance | Checked expenses, unresolved IDs, verified balances and next decision |
 | A procedure fails | 12 Improvement and 01 Decisions | Failed example, proposed rule, human decision and retest |
+
+If you use **08 Billing** and **09 Oscar** together, designate one person to own invoice drafts. Give Oscar the same current register as billing and ask him to flag gaps only when a draft already exists. Start with [Oscar’s bookkeeping settings](oscar-bookkeeper/My-setup.md).
 
 [Follow a fictional job](practice/One-job.md) through four of these handoffs. The person passing the work remains responsible until the next person accepts. If a job is cancelled, stop the affected downstream work and have a person review any remaining obligations.
 

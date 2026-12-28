@@ -1,0 +1,6 @@
+id,account,date,vendor,amount,currency,type,reference,note
+D1,Card,2027-01-04,Paper Finch,48.00,CAD,Invoice,PF41,Itemized stationery PDF
+D2,Card,2027-01-04,Paper Finch,48.00,CAD,Payment,PF41,Confirmation of the same purchase
+D3,Card,2027-01-06,Moon Taxi,18.00,CAD,Receipt,R22,One business ride with no time
+D4,Card,2027-01-07,Blue Pencil,27.50,CAD,Receipt,BP3,Itemized supplies
+D5,Card,2027-01-08,Lime Studio,62.00,CAD,Invoice,LS2,Itemized design services
