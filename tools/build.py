@@ -1,9 +1,11 @@
 """Build the public downloads from the editable kit using only Python's standard library."""
 from pathlib import Path
+from release import download_root
 import csv, io, json, re, zipfile, sys
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://github.com/vanteliralabs/service-business-agents'
 RAW=BASE+'/raw/refs/heads/main/downloads/'
+LINKS=download_root(RAW)
 DEST=ROOT/'downloads'
 DEST.mkdir(exist_ok=True)
 CHECK='--check' in sys.argv
@@ -116,11 +118,11 @@ picker=read('tools/picker.html').replace('%%DATA%%',encoded)
 package('picker',{'Choose-agents.html':picker})
 lines=['| Role | What it helps you do | Get this role |','|---|---|---|']
 for n,r in roles.items():
-    lines.append(f"| [{n} · {r['name']}](roles/{r['slug']}.md) | {r['task']} | [Download ZIP]({RAW}{r['slug']}.zip) |")
-emit('README.md',read('tools/README.template.md').replace('%%ROLES%%','\n'.join(lines)).replace('%%RAW%%',RAW))
+    lines.append(f"| [{n} · {r['name']}](roles/{r['slug']}.md) | {r['task']} | [Download ZIP]({LINKS}{r['slug']}.zip) |")
+emit('README.md',read('tools/README.template.md').replace('%%ROLES%%','\n'.join(lines)).replace('%%RAW%%',LINKS))
 assert {p.name for p in DEST.iterdir()}=={r['slug']+'.zip' for r in roles.values()}|{'all-roles.zip','picker.zip','oscar-bookkeeper.zip'}
 for p in [ROOT/'README.md']+[ROOT/f for f in full if f.endswith('.md')]:
     for link in re.findall(r'\]\(([^)]+)\)',read(p)):
-        if link.startswith(RAW):assert (DEST/link.split('/')[-1]).is_file()
+        if link.startswith((RAW,LINKS)):assert (DEST/link.split('/')[-1]).is_file()
         elif not link.startswith(('https:', '#')):assert (p.parent/link).is_file(),(p,link)
 print('Checked 12 roles, standalone Oscar, full kit, offline picker and links.')
