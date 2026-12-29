@@ -39,7 +39,7 @@ aside{padding:19px 0;font-size:14px;color:#55434c}a{color:#902d2b}footer{positio
 </div>
 <div id="grid" role="group" aria-label="Available roles"></div>
 <aside><p><b>After downloading</b> &nbsp; Unzip your file and open START-HERE.md in a text editor. Try one fictional case in a fresh AI chat with tools off. No accounts are connected or changed.</p>
-<p>For the workbook and full business setup, <a href="https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/all-roles.zip">download the complete kit</a> when online.</p></aside>
+<p>For the workbook and full business setup, <a href="%%FULL%%">download the complete kit</a> when online.</p></aside>
 </main>
 <footer><div class="wrap"><div aria-live="polite"><div id="count">0 of 12 selected</div><div id="status">Choose at least one role.</div></div><button id="save" disabled>Save my ZIP</button></div></footer>
 <script id="kit" type="application/json">%%DATA%%</script>
@@ -110,7 +110,10 @@ byId('save').addEventListener('click',()=>{
  files['practice/Cases.md']=ch+picked.map(r=>r.case).join('\n')+'\n'+ct;
  files['practice/Answer-key.md']=kh+picked.map(r=>r.key).join('\n')+'\n'+kt;
  const a=document.createElement('a');a.href=URL.createObjectURL(zip(files));
- a.download='service-agents-'+(picked.length===boxes.length?'all':picked.map(r=>r.id).join('-'))+'.zip';
+ const names=kit.downloads.roles;
+ if(picked.length===1) a.download=names[picked[0].id].file;
+ else if(picked.length===boxes.length) a.download='all-12-agent-practice-kits.zip';
+ else a.download='ai-team_'+picked.map(r=>names[r.id].short).join('_')+'.zip';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
  byId('status').textContent='Open START-HERE.md after unzipping.';
 });

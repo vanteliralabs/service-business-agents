@@ -6,30 +6,30 @@ Try that exercise with **05 · Onboarding and scheduling**, or pick the job you 
 
 | I want to… | Start here |
 |---|---|
-| Set up the whole business | **[Download all 12 roles](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/all-roles.zip)** and open [SETUP.md](SETUP.md). Includes the fillable workbook, handoffs and tracking sheets. |
-| Choose a few roles | **[Download the offline picker](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/picker.zip)**. Unzip and open Choose-agents.html in a desktop browser, check any combination and save your ZIP. |
+| Set up the whole business | **[Download all 12 roles](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/all-12-service-business-agents.zip)** and open [SETUP.md](SETUP.md). Includes the fillable workbook, handoffs and tracking sheets. |
+| Choose a few roles | **[Download the offline picker](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/service-business-agents-offline-picker.zip)**. Unzip and open Choose-agents.html in a desktop browser, check any combination and save your ZIP. |
 | Try just one | Use a **Download ZIP** link below. Each one includes the role, a fictional example, an answer key and private setup templates. |
-| Set up Oscar for bookkeeping | **[Download Oscar](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/oscar-bookkeeper.zip)** or [read the setup guide](oscar-bookkeeper/START-HERE.md). Try six fictional transactions with no bank login. |
+| Set up Oscar for bookkeeping | **[Download Oscar](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/oscar-bookkeeper.zip)** or [read the setup guide](oscar-bookkeeper/START-HERE.md). Try six fictional transactions with no bank login. |
 | Get help choosing | [Open the guided interview](Set-Me-Up.txt). Paste it into a fresh chat and answer one question at a time. |
 
 ## Choose a role
 
-Open a role name to read the instructions first. On a phone, use the individual ZIP links or open a role and copy its instructions.
+Open a role name to read the instructions first. [Browse ZIPs by job title](downloads/by-role/). Each filename starts with the matching role number. On a phone, use the individual ZIP links or open a role and copy its instructions.
 
 | Role | What it helps you do | Get this role |
 |---|---|---|
-| [01 · Owner decisions](roles/01-decisions.md) | Separate decisions from ideas | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/01-decisions.zip) |
-| [02 · Marketing](roles/02-marketing.md) | Draft a supported message | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/02-marketing.zip) |
-| [03 · Sales intake](roles/03-enquiries.md) | Triage and deduplicate leads | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/03-enquiries.zip) |
-| [04 · Scope and quotes](roles/04-quotes.md) | Check the exact revision | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/04-quotes.zip) |
-| [05 · Onboarding and scheduling](roles/05-kickoff.md) | Check readiness for a start | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/05-kickoff.zip) |
-| [06 · Delivery and quality](roles/06-delivery.md) | Find gaps before handoff | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/06-delivery.zip) |
-| [07 · Client care and renewal](roles/07-client-care.md) | Draft a response and flag changes | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/07-client-care.zip) |
-| [08 · Billing and collections](roles/08-billing.md) | Find unbilled work and paid items | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/08-billing.zip) |
-| [09 · Oscar · Bookkeeping](roles/09-receipt-review.md) | Check receipts and draft invoices | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/09-receipt-review.zip) |
-| [10 · Cash and revenue review](roles/10-finance.md) | Separate cash from possible sales | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/10-finance.zip) |
-| [11 · Team and admin](roles/11-coordination.md) | Find conflicts and missed promises | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/11-coordination.zip) |
-| [12 · Process improvement](roles/12-procedures.md) | Propose a rule and a test | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/12-procedures.zip) |
+| [01 · Owner decisions](roles/01-decisions.md) | Separate decisions from ideas | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/01-chief-of-staff.zip) |
+| [02 · Marketing](roles/02-marketing.md) | Draft a supported message | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/02-marketing-assistant.zip) |
+| [03 · Sales intake](roles/03-enquiries.md) | Triage and deduplicate leads | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/03-sales-coordinator.zip) |
+| [04 · Scope and quotes](roles/04-quotes.md) | Check the exact revision | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/04-proposal-assistant.zip) |
+| [05 · Onboarding and scheduling](roles/05-kickoff.md) | Check readiness for a start | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/05-onboarding-coordinator.zip) |
+| [06 · Delivery and quality](roles/06-delivery.md) | Find gaps before handoff | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/06-quality-assurance-assistant.zip) |
+| [07 · Client care and renewal](roles/07-client-care.md) | Draft a response and flag changes | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/07-account-management-assistant.zip) |
+| [08 · Billing and collections](roles/08-billing.md) | Find unbilled work and paid items | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/08-accounts-receivable-assistant.zip) |
+| [09 · Oscar · Bookkeeping](roles/09-receipt-review.md) | Check receipts and draft invoices | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/09-oscar-the-bookkeeper.zip) |
+| [10 · Cash and revenue review](roles/10-finance.md) | Separate cash from possible sales | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/10-financial-analyst.zip) |
+| [11 · Team and admin](roles/11-coordination.md) | Find conflicts and missed promises | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/11-operations-coordinator.zip) |
+| [12 · Process improvement](roles/12-procedures.md) | Propose a rule and a test | [Download ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/12-process-analyst.zip) |
 
 ### Try a role in three steps
 
@@ -45,9 +45,13 @@ A cleaning company might start with **03, 05 and 11** to review enquiries, visit
 
 ### Oscar, your bookkeeping agent
 
-Role 09 includes the complete [FDO Academy Oscar kit](https://fdoacademy.com/free-resources/oscar-bookkeeper/). The [standalone ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/oscar-bookkeeper.zip) contains the same seven files. All GitHub downloads are available without an email address.
+Role 09 includes the complete [FDO Academy Oscar kit](https://fdoacademy.com/free-resources/oscar-bookkeeper/). The [standalone ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/oscar-bookkeeper.zip) contains the same seven files. All GitHub downloads are available without an email address.
 
 Start with [Oscar’s instructions](oscar-bookkeeper/Oscar.md) and the [fictional Friday review](oscar-bookkeeper/practice/Friday.md). Two identical taxi charges have one receipt between them. Check Oscar’s answer against the [reviewer’s key](oscar-bookkeeper/practice/Answer-key.md), then fill in your [private setup](oscar-bookkeeper/My-setup.md). Oscar prepares drafts. Your bookkeeper handles entries, payments and client communications.
+
+## What would you delegate next?
+
+[Preview six roles planned for Vantelira’s paid package and ask about the one you want](https://vantelira.com/ai-team/#preview). All 12 starter roles above stay free.
 
 ## Keep your copy private
 

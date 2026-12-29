@@ -1,13 +1,15 @@
 """Build the public downloads from the editable kit using only Python's standard library."""
 from pathlib import Path
-from release import download_root
+from release import KITS, assets, catalog, download_root
 import csv, io, json, re, zipfile, sys
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://github.com/vanteliralabs/service-business-agents'
-RAW=BASE+'/raw/refs/heads/main/downloads/'
+RAW=BASE+'/raw/refs/heads/main/downloads/by-role/'
 LINKS=download_root(RAW)
 DEST=ROOT/'downloads'
-DEST.mkdir(exist_ok=True)
+KITS.mkdir(parents=True,exist_ok=True)
+names=catalog()
+packs=names['packs']
 CHECK='--check' in sys.argv
 def read(name):return (ROOT/name).read_text(encoding='utf-8-sig')
 def emit(name,contents):
@@ -82,24 +84,28 @@ Start with one job. Open Markdown files in a text editor. These files are instru
 
 Leave connections off. Keep client data and filled templates private. The files do not create background tasks, send messages, book work, approve anything or move money.
 
-[Browse the full kit]("""+BASE+""") · [Get the complete setup]("""+RAW+"""all-roles.zip)
+[Browse the full kit]("""+BASE+""") · [Get the complete setup]("""+RAW+packs['all']+""")
 """
 oscar_note="""
 ## Oscar · Role 09
 
 Open [Oscar’s setup guide](oscar-bookkeeper/START-HERE.md) for the full bookkeeping kit, including a private settings card and two practice CSVs. Use the pasted Friday case or the CSVs once. The matching role file contains the same instructions.
 """
-def package(stem,files):
+def package(stem,files,archive_name):
+    # Keep old raw URLs as aliases. Publish only the named copies in releases.
+    folder=archive_name[:-4] if stem not in ('picker','all-roles') else stem
     result=io.BytesIO()
     with zipfile.ZipFile(result,'w') as z:
         for filename,content in sorted(files.items()):
-            entry=zipfile.ZipInfo('service-business-'+stem+'/'+filename,date_time=(2026,1,1,0,0,0))
+            entry=zipfile.ZipInfo('service-business-'+folder+'/'+filename,date_time=(2026,1,1,0,0,0))
             entry.compress_type=zipfile.ZIP_STORED
             entry.external_attr=0o100644<<16
             z.writestr(entry,content)
     with zipfile.ZipFile(result) as z:assert z.testzip() is None
-    emit('downloads/'+stem+'.zip',result.getvalue())
-package('all-roles',{f:(ROOT/f).read_bytes() for f in full})
+    emit(KITS/archive_name,result.getvalue())
+    emit(DEST/(stem+'.zip'),result.getvalue())
+emit(KITS/packs['oscar'],(DEST/'oscar-bookkeeper.zip').read_bytes())
+package('all-roles',{f:(ROOT/f).read_bytes() for f in full},packs['all'])
 for n,r in roles.items():
     files={f:read(f) for f in common}
     if n=='09':
@@ -110,19 +116,25 @@ for n,r in roles.items():
     files['roles/'+r['slug']+'.md']=r['role']
     files['practice/Cases.md']=cases[0]+r['case']+'\n'+cases[2]
     files['practice/Answer-key.md']=keys[0]+r['key']+'\n'+keys[2]
-    package(r['slug'],files)
-data={'roles':list(roles.values()),'common':{f:read(f) for f in common},'guide':one_guide,'oscarNote':oscar_note,
+    package(r['slug'],files,names['roles'][n]['file'])
+data={'downloads':names,'roles':list(roles.values()),'common':{f:read(f) for f in common},'guide':one_guide,'oscarNote':oscar_note,
       'practice':[cases[0],cases[2],keys[0],keys[2]]}
 encoded=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
-picker=read('tools/picker.html').replace('%%DATA%%',encoded)
-package('picker',{'Choose-agents.html':picker})
+picker=read('tools/picker.html').replace('%%FULL%%',RAW+packs['all']).replace('%%DATA%%',encoded)
+package('picker',{'Choose-agents.html':picker},packs['picker'])
 lines=['| Role | What it helps you do | Get this role |','|---|---|---|']
 for n,r in roles.items():
-    lines.append(f"| [{n} · {r['name']}](roles/{r['slug']}.md) | {r['task']} | [Download ZIP]({LINKS}{r['slug']}.zip) |")
-emit('README.md',read('tools/README.template.md').replace('%%ROLES%%','\n'.join(lines)).replace('%%RAW%%',LINKS))
-assert {p.name for p in DEST.iterdir()}=={r['slug']+'.zip' for r in roles.values()}|{'all-roles.zip','picker.zip','oscar-bookkeeper.zip'}
+    lines.append(f"| [{n} · {r['name']}](roles/{r['slug']}.md) | {r['task']} | [Download ZIP]({LINKS}{names['roles'][n]['file']}) |")
+template=read('tools/README.template.md').replace('%%ROLES%%','\n'.join(lines))
+for key,filename in packs.items():
+    template=template.replace('%%'+key.upper()+'%%',LINKS+filename)
+assert '%%' not in template
+emit('README.md',template)
+assert {p.name for p in KITS.iterdir()}==set(assets())
+assert {p.name for p in DEST.glob('*.zip')}=={r['slug']+'.zip' for r in roles.values()}|{'all-roles.zip','picker.zip','oscar-bookkeeper.zip'}
 for p in [ROOT/'README.md']+[ROOT/f for f in full if f.endswith('.md')]:
     for link in re.findall(r'\]\(([^)]+)\)',read(p)):
-        if link.startswith((RAW,LINKS)):assert (DEST/link.split('/')[-1]).is_file()
+        if link.startswith((RAW,LINKS)):assert (KITS/link.split('/')[-1]).is_file()
+        elif link.endswith('/') and not link.startswith('https:'):assert (p.parent/link).is_dir(),(p,link)
         elif not link.startswith(('https:', '#')):assert (p.parent/link).is_file(),(p,link)
 print('Checked 12 roles, standalone Oscar, full kit, offline picker and links.')
