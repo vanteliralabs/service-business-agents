@@ -14,3 +14,12 @@ The picker ZIP contains a single offline HTML file. It builds a ZIP in the brows
 The approved standalone Oscar archive in downloads/ is the source for this role. Inspect every file in a new edition for private data and confirm the intended release before replacing it. The build preserves the seven original files, mirrors Oscar.md to the existing role link, and inserts the Friday case and reviewer’s key in the shared practice guides. It bundles Oscar’s files only when role 09 is included. Do not edit the generated mirrors separately.
 
 Before releasing an update, compare the seven files with the standalone ZIP. Check the full kit, role 09 on its own, a mixed selection with Oscar and one without him. Confirm that the two CSVs still match the practice block.
+
+## Versioned downloads
+
+Run **Prepare free agent downloads** on reviewed main with a new tag such as `agents-v1.0.0`. This manual workflow checks the existing build and stages a draft with the 12 numbered ZIPs, standalone Oscar, the complete pack and offline picker. Merging code does not publish a release. Never reuse a tag or overwrite assets.
+
+1. Inspect the draft, including the seven standalone Oscar files. Download and open a numbered role, the full pack and the offline picker. Publish only after review.
+2. From a clean checkout matching the published version with GitHub CLI available, run `python3 tools/release.py activate agents-v1.0.0` with the actual tag. It verifies all 15 published ZIPs byte for byte. Review and commit the generated README and `tools/download-release.txt` together. The ZIPs and their internal raw links stay unchanged.
+3. Use the same approved tag for any external download buttons. Until activation, the README uses working raw URLs. For rollback, remove the tag file, rerun `python3 tools/build.py` and review the generated links. Keep old releases available to existing readers.
+4. When preparing a new edition, explicitly decide whether to keep README downloads on the previous release or switch back to raw links during review. Each release asset has its own cumulative counter. The offline picker sends no telemetry.

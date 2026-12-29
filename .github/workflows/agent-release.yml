@@ -1,0 +1,30 @@
+name: Prepare free agent downloads
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: New version (agents-v1.0.0)
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  draft:
+    if: github.ref == 'refs/heads/main' && github.repository == 'vanteliralabs/service-business-agents'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check source files and stage reviewed ZIPs
+        env:
+          TAG: ${{ inputs.tag }}
+        run: python3 tools/release.py stage "$TAG"
+      - name: Create a new draft for review
+        env:
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" release-assets/*.zip --draft --target "$GITHUB_SHA" \
+            --title "Service business agents · $TAG" \
+            --notes "Choose one numbered role, the standalone Oscar kit, the offline picker, or all 12 roles. Start with fictional records. A person reviews every decision."
