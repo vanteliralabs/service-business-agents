@@ -24,8 +24,19 @@ def download_root(raw):
 KITS = ROOT / 'downloads/by-role'
 
 
-def catalog():
-    data = json.loads((ROOT / 'tools/downloads.json').read_text(encoding='utf-8'))
+LANGS = ('en','fr','es')
+
+
+def catalog(lang='en'):
+    if lang not in LANGS:
+        raise ValueError('Unknown edition')
+    if lang=='en':
+        data = json.loads((ROOT / 'tools/downloads.json').read_text(encoding='utf-8'))
+    else:
+        data = json.loads((ROOT/'locales'/lang/'catalog.json').read_text(encoding='utf-8'))
+        if [r['id'] for r in data['roles']] != [f'{i:02d}' for i in range(1,13)]:
+            raise ValueError('Check localized role IDs and order')
+        data['roles']={r['id']:{k:r[k] for k in ('file','short')} for r in data['roles']}
     roles, packs = data['roles'], data['packs']
     if sorted(roles) != [f'{i:02d}' for i in range(1,13)] or set(packs) != {'all', 'picker', 'oscar'}:
         raise ValueError('Expected roles 01 to 12 and three shared downloads')
@@ -42,8 +53,16 @@ def catalog():
 
 
 def assets():
-    data = catalog()
-    return [role['file'] for role in data['roles'].values()] + list(data['packs'].values())
+    result=[]
+    for lang in LANGS:
+        data=catalog(lang)
+        files=[role['file'] for role in data['roles'].values()] + list(data['packs'].values())
+        if lang!='en' and not all(s.endswith('-'+lang+'.zip') for s in files):
+            raise ValueError('Incorrect language suffix')
+        result.extend(files)
+    if len(set(result))!=45:
+        raise ValueError('Expected 45 unique downloads')
+    return result
 
 
 def main():

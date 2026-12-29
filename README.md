@@ -1,5 +1,7 @@
 # AI agents for service businesses
 
+[Español](#español) · [Français](#français) · [English](#choose-a-role)
+
 Two clients want the last Friday appointment. One signed an old quote. Can your assistant spot the difference before you promise the slot?
 
 Try that exercise with **05 · Onboarding and scheduling**, or pick the job you spend the most time chasing. You can use these instructions in a private AI chat with tools off. No code, connected accounts or GitHub login required.
@@ -48,6 +50,44 @@ A cleaning company might start with **03, 05 and 11** to review enquiries, visit
 Role 09 includes the complete [FDO Academy Oscar kit](https://fdoacademy.com/free-resources/oscar-bookkeeper/). The [standalone ZIP](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/oscar-bookkeeper.zip) contains the same seven files. All GitHub downloads are available without an email address.
 
 Start with [Oscar’s instructions](oscar-bookkeeper/Oscar.md) and the [fictional Friday review](oscar-bookkeeper/practice/Friday.md). Two identical taxi charges have one receipt between them. Check Oscar’s answer against the [reviewer’s key](oscar-bookkeeper/practice/Answer-key.md), then fill in your [private setup](oscar-bookkeeper/My-setup.md). Oscar prepares drafts. Your bookkeeper handles entries, payments and client communications.
+
+## Español
+
+Abra START-HERE.md para empezar. [Ver el equipo y las seis funciones previstas](https://vantelira.com/es/equipo-ia/#preview).
+
+[Equipo completo](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/equipo-completo-12-agentes-es.zip) · [Selector sin conexión](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/selector-de-agentes-es.zip) · [Oscar](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/oscar-contabilidad-es.zip)
+
+- [01 · Decisiones de dirección](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/01-jefe-de-gabinete-es.zip) — Separar las decisiones de las propuestas
+- [02 · Marketing](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/02-asistente-de-marketing-es.zip) — Redactar un mensaje con datos verificados
+- [03 · Consultas de ventas](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/03-coordinador-de-ventas-es.zip) — Clasificar consultas y detectar duplicados
+- [04 · Alcance y cotizaciones](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/04-asistente-de-propuestas-es.zip) — Verificar la versión exacta del presupuesto
+- [05 · Incorporación y agenda](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/05-coordinador-de-incorporacion-es.zip) — Verificar si se puede iniciar el trabajo
+- [06 · Entrega y calidad](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/06-asistente-de-control-de-calidad-es.zip) — Detectar pendientes antes de la entrega
+- [07 · Atención y renovación](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/07-asistente-de-cuentas-de-clientes-es.zip) — Proponer una respuesta y detectar cambios
+- [08 · Facturación y cobros](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/08-asistente-de-cuentas-por-cobrar-es.zip) — Identificar trabajos sin facturar y pagos recibidos
+- [09 · Oscar · Contabilidad](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/09-oscar-auxiliar-contable-es.zip) — Verificar comprobantes y preparar borradores
+- [10 · Efectivo e ingresos](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/10-analista-financiero-es.zip) — Separar el efectivo de las ventas posibles
+- [11 · Coordinación del equipo](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/11-coordinador-de-operaciones-es.zip) — Detectar conflictos y compromisos en riesgo
+- [12 · Mejora de procesos](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/12-analista-de-procesos-es.zip) — Proponer una regla y una prueba
+
+## Français
+
+Ouvrez START-HERE.md pour commencer. [Voir l’équipe et les six rôles prévus](https://vantelira.com/fr/equipe-ia/#preview).
+
+[Trousse complète](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/trousse-complete-12-agents-fr.zip) · [Sélecteur hors ligne](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/selecteur-d-agents-fr.zip) · [Oscar](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/oscar-tenue-de-livres-fr.zip)
+
+- [01 · Décisions de direction](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/01-chef-de-cabinet-fr.zip) — Distinguer décisions et propositions
+- [02 · Marketing](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/02-adjoint-marketing-fr.zip) — Rédiger un message vérifiable
+- [03 · Demandes de vente](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/03-coordonnateur-des-ventes-fr.zip) — Classer les demandes et repérer les doublons
+- [04 · Devis et portée](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/04-adjoint-aux-propositions-fr.zip) — Vérifier la version exacte du devis
+- [05 · Accueil et planification](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/05-coordonnateur-de-l-accueil-fr.zip) — Vérifier les conditions de démarrage
+- [06 · Livraison et qualité](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/06-adjoint-assurance-qualite-fr.zip) — Repérer les lacunes avant la livraison
+- [07 · Suivi et renouvellement](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/07-adjoint-gestion-de-comptes-fr.zip) — Préparer une réponse et repérer les changements
+- [08 · Facturation et recouvrement](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/08-adjoint-comptes-clients-fr.zip) — Repérer les travaux à facturer et les paiements reçus
+- [09 · Oscar · Tenue de livres](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/09-oscar-aide-comptable-fr.zip) — Vérifier les reçus et préparer les brouillons
+- [10 · Trésorerie et revenus](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/10-analyste-financier-fr.zip) — Distinguer encaisse et ventes possibles
+- [11 · Coordination de l’équipe](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/11-coordonnateur-des-operations-fr.zip) — Repérer les conflits et les engagements à risque
+- [12 · Amélioration des processus](https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/by-role/12-analyste-des-processus-fr.zip) — Proposer une règle et un test
 
 ## What would you delegate next?
 

@@ -1,0 +1,6 @@
+id,compte,date,fournisseur,montant,devise,type,référence,note
+D1,Carte,2027-01-04,Paper Finch,48.00,CAD,Facture,PF41,PDF détaillé de papeterie
+D2,Carte,2027-01-04,Paper Finch,48.00,CAD,Paiement,PF41,Confirmation du même achat
+D3,Carte,2027-01-06,Moon Taxi,18.00,CAD,Reçu,R22,Course professionnelle sans heure
+D4,Carte,2027-01-07,Blue Pencil,27.50,CAD,Reçu,BP3,Fournitures détaillées
+D5,Carte,2027-01-08,Lime Studio,62.00,CAD,Facture,LS2,Services de conception détaillés

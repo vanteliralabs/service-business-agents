@@ -1,0 +1,7 @@
+id,compte,date,sens,fournisseur,montant,devise,référence
+T1,Carte,2027-01-05,sortie,Paper Finch,48.00,CAD,PF41
+T2,Carte,2027-01-06,sortie,Moon Taxi,18.00,CAD,
+T3,Carte,2027-01-06,sortie,Moon Taxi,18.00,CAD,
+T4,Carte,2027-01-07,sortie,Blue Pencil,27.50,CAD,BP3
+T5,Carte,2027-01-08,sortie,Tiny Desk Print,12.00,CAD,TD9
+T6,Banque,2027-01-08,entrée,Cloud Cart,185.00,CAD,P7

@@ -1,0 +1,6 @@
+id,cuenta,fecha,proveedor,importe,moneda,tipo,referencia,nota
+D1,Tarjeta,2027-01-04,Paper Finch,48.00,CAD,Factura,PF41,PDF detallado de papelería
+D2,Tarjeta,2027-01-04,Paper Finch,48.00,CAD,Pago,PF41,Confirmación de la misma compra
+D3,Tarjeta,2027-01-06,Moon Taxi,18.00,CAD,Recibo,R22,Viaje de trabajo sin hora
+D4,Tarjeta,2027-01-07,Blue Pencil,27.50,CAD,Recibo,BP3,Materiales detallados
+D5,Tarjeta,2027-01-08,Lime Studio,62.00,CAD,Factura,LS2,Servicios de diseño detallados

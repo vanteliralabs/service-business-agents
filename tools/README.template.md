@@ -1,5 +1,7 @@
 # AI agents for service businesses
 
+[Español](#español) · [Français](#français) · [English](#choose-a-role)
+
 Two clients want the last Friday appointment. One signed an old quote. Can your assistant spot the difference before you promise the slot?
 
 Try that exercise with **05 · Onboarding and scheduling**, or pick the job you spend the most time chasing. You can use these instructions in a private AI chat with tools off. No code, connected accounts or GitHub login required.
@@ -36,6 +38,7 @@ Role 09 includes the complete [FDO Academy Oscar kit](https://fdoacademy.com/fre
 
 Start with [Oscar’s instructions](oscar-bookkeeper/Oscar.md) and the [fictional Friday review](oscar-bookkeeper/practice/Friday.md). Two identical taxi charges have one receipt between them. Check Oscar’s answer against the [reviewer’s key](oscar-bookkeeper/practice/Answer-key.md), then fill in your [private setup](oscar-bookkeeper/My-setup.md). Oscar prepares drafts. Your bookkeeper handles entries, payments and client communications.
 
+%%EDITIONS%%
 ## What would you delegate next?
 
 [Preview six roles planned for Vantelira’s paid package and ask about the one you want](https://vantelira.com/ai-team/#preview). All 12 starter roles above stay free.

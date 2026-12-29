@@ -1,7 +1,8 @@
 """Build the public downloads from the editable kit using only Python's standard library."""
 from pathlib import Path
 from release import KITS, assets, catalog, download_root
-import csv, io, json, re, zipfile, sys
+import csv, io, re, zipfile, sys
+from editions import edition, picker_html
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://github.com/vanteliralabs/service-business-agents'
 RAW=BASE+'/raw/refs/heads/main/downloads/by-role/'
@@ -91,7 +92,7 @@ oscar_note="""
 
 Open [Oscar’s setup guide](oscar-bookkeeper/START-HERE.md) for the full bookkeeping kit, including a private settings card and two practice CSVs. Use the pasted Friday case or the CSVs once. The matching role file contains the same instructions.
 """
-def package(stem,files,archive_name):
+def package(stem,files,archive_name,alias=True):
     # Keep old raw URLs as aliases. Publish only the named copies in releases.
     folder=archive_name[:-4] if stem not in ('picker','all-roles') else stem
     result=io.BytesIO()
@@ -103,7 +104,7 @@ def package(stem,files,archive_name):
             z.writestr(entry,content)
     with zipfile.ZipFile(result) as z:assert z.testzip() is None
     emit(KITS/archive_name,result.getvalue())
-    emit(DEST/(stem+'.zip'),result.getvalue())
+    if alias: emit(DEST/(stem+'.zip'),result.getvalue())
 emit(KITS/packs['oscar'],(DEST/'oscar-bookkeeper.zip').read_bytes())
 package('all-roles',{f:(ROOT/f).read_bytes() for f in full},packs['all'])
 for n,r in roles.items():
@@ -119,13 +120,21 @@ for n,r in roles.items():
     package(r['slug'],files,names['roles'][n]['file'])
 data={'downloads':names,'roles':list(roles.values()),'common':{f:read(f) for f in common},'guide':one_guide,'oscarNote':oscar_note,
       'practice':[cases[0],cases[2],keys[0],keys[2]]}
-encoded=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
-picker=read('tools/picker.html').replace('%%FULL%%',RAW+packs['all']).replace('%%DATA%%',encoded)
+picker=picker_html(read('tools/picker.html'),'en',RAW+packs['all'],data)
 package('picker',{'Choose-agents.html':picker},packs['picker'])
 lines=['| Role | What it helps you do | Get this role |','|---|---|---|']
 for n,r in roles.items():
     lines.append(f"| [{n} · {r['name']}](roles/{r['slug']}.md) | {r['task']} | [Download ZIP]({LINKS}{names['roles'][n]['file']}) |")
-template=read('tools/README.template.md').replace('%%ROLES%%','\n'.join(lines))
+editions=[]
+for lang,title,all_label,pick_label in [('es','Español','Equipo completo','Selector sin conexión'),('fr','Français','Trousse complète','Sélecteur hors ligne')]:
+    translated,download=edition(lang,RAW,read('tools/picker.html'),oscar_files,package)
+    shared=download['packs']
+    intro=('Abra START-HERE.md para empezar. [Ver el equipo y las seis funciones previstas](https://vantelira.com/es/equipo-ia/#preview).' if lang=='es' else 'Ouvrez START-HERE.md pour commencer. [Voir l’équipe et les six rôles prévus](https://vantelira.com/fr/equipe-ia/#preview).')
+    editions.extend(['## '+title,'',intro,'',f"[{all_label}]({LINKS}{shared['all']}) · [{pick_label}]({LINKS}{shared['picker']}) · [Oscar]({LINKS}{shared['oscar']})",''])
+    for r in translated:
+        editions.append(f"- [{r['id']} · {r['name']}]({LINKS}{r['slug']}.zip) — {r['task']}")
+    editions.append('')
+template=read('tools/README.template.md').replace('%%ROLES%%','\n'.join(lines)).replace('%%EDITIONS%%','\n'.join(editions))
 for key,filename in packs.items():
     template=template.replace('%%'+key.upper()+'%%',LINKS+filename)
 assert '%%' not in template
@@ -137,4 +146,4 @@ for p in [ROOT/'README.md']+[ROOT/f for f in full if f.endswith('.md')]:
         if link.startswith((RAW,LINKS)):assert (KITS/link.split('/')[-1]).is_file()
         elif link.endswith('/') and not link.startswith('https:'):assert (p.parent/link).is_dir(),(p,link)
         elif not link.startswith(('https:', '#')):assert (p.parent/link).is_file(),(p,link)
-print('Checked 12 roles, standalone Oscar, full kit, offline picker and links.')
+print('Checked 45 ZIPs across English, French and Spanish, including all 12 roles per edition.')
