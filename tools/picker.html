@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="%%LANG%%">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Choose your service business agents</title>
+<title>%%TITLE%%</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf6f3;color:#390f21;font:16px/1.5 system-ui,sans-serif}header{background:#390f21;color:white}
 .wrap{max-width:1060px;padding:0 28px;margin:auto}header .wrap{padding-top:32px;padding-bottom:35px}
@@ -28,20 +28,20 @@ aside{padding:19px 0;font-size:14px;color:#55434c}a{color:#902d2b}footer{positio
 </head>
 <body>
 <header><div class="wrap">
-<div class="eyebrow">SERVICE BUSINESS &nbsp; / &nbsp; AGENT KIT</div>
-<h1>Choose your agents</h1>
-<p>Pick one role, combine a few or select all 12. Each comes with instructions, a fictional case and a separate answer key. Your ZIP is built on this device.</p>
+<div class="eyebrow">%%BUSINESS%% &nbsp; / &nbsp; %%KIT%%</div>
+<h1>%%HEADING%%</h1>
+<p>%%INTRO%%</p>
 </div></header>
 <main class="wrap">
-<noscript>Open the downloaded file in a browser with JavaScript enabled, or use the individual ZIP links in the <a href="https://github.com/vanteliralabs/service-business-agents">repository</a>.</noscript>
-<div class="tools" aria-label="Choose a starting set">
-<button data-set="all">Select all</button><button data-set="03 05 11">Plan visits</button><button data-set="04 06 08">Quote to invoice</button><button data-set="08 09 10">Review finances</button><button data-set="">Clear</button>
+<noscript>%%ACTIVATE%% <a href="https://github.com/vanteliralabs/service-business-agents">%%REPOSITORY%%</a>.</noscript>
+<div class="tools" aria-label="%%SET%%">
+<button data-set="all">%%ALL%%</button><button data-set="03 05 11">%%VISITS%%</button><button data-set="04 06 08">%%QUOTE%%</button><button data-set="08 09 10">%%FINANCE%%</button><button data-set="">%%CLEAR%%</button>
 </div>
-<div id="grid" role="group" aria-label="Available roles"></div>
-<aside><p><b>After downloading</b> &nbsp; Unzip your file and open START-HERE.md in a text editor. Try one fictional case in a fresh AI chat with tools off. No accounts are connected or changed.</p>
-<p>For the workbook and full business setup, <a href="https://github.com/vanteliralabs/service-business-agents/raw/refs/heads/main/downloads/all-roles.zip">download the complete kit</a> when online.</p></aside>
+<div id="grid" role="group" aria-label="%%AVAILABLE%%"></div>
+<aside><p><b>%%AFTER%%</b> &nbsp; %%UNZIP%%</p>
+<p>%%WORKBOOK%% <a href="%%FULL%%">%%DOWNLOAD%%</a> %%ONLINE%%</p></aside>
 </main>
-<footer><div class="wrap"><div aria-live="polite"><div id="count">0 of 12 selected</div><div id="status">Choose at least one role.</div></div><button id="save" disabled>Save my ZIP</button></div></footer>
+<footer><div class="wrap"><div aria-live="polite"><div id="count">0 %%OF%% 12 %%SELECTED%%</div><div id="status">%%REQUIRED%%</div></div><button id="save" disabled>%%SAVE%%</button></div></footer>
 <script id="kit" type="application/json">%%DATA%%</script>
 <script>
 'use strict';
@@ -59,9 +59,9 @@ const boxes=kit.roles.map(role=>{
 function selected(){return kit.roles.filter((r,i)=>boxes[i].checked)}
 function refresh(){
  const n=selected().length;
- byId('count').textContent=n+' of '+boxes.length+' selected';
+ byId('count').textContent=n+' %%OF%% '+boxes.length+' %%SELECTED%%';
  byId('save').disabled=!n;
- byId('status').textContent=n?'Includes practice cases and setup sheets.':'Choose at least one role.';
+ byId('status').textContent=n?'%%INCLUDES%%':'%%REQUIRED%%';
 }
 document.querySelectorAll('[data-set]').forEach(btn=>btn.addEventListener('click',()=>{
  const set=btn.dataset.set.split(' ');
@@ -110,9 +110,12 @@ byId('save').addEventListener('click',()=>{
  files['practice/Cases.md']=ch+picked.map(r=>r.case).join('\n')+'\n'+ct;
  files['practice/Answer-key.md']=kh+picked.map(r=>r.key).join('\n')+'\n'+kt;
  const a=document.createElement('a');a.href=URL.createObjectURL(zip(files));
- a.download='service-agents-'+(picked.length===boxes.length?'all':picked.map(r=>r.id).join('-'))+'.zip';
+ const names=kit.downloads.roles;
+ if(picked.length===1) a.download=names[picked[0].id].file;
+ else if(picked.length===boxes.length) a.download='%%PRACTICE%%';
+ else a.download='%%TEAM%%_'+picked.map(r=>names[r.id].short).join('_')+'%%SUFFIX%%.zip';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
- byId('status').textContent='Open START-HERE.md after unzipping.';
+ byId('status').textContent='%%OPEN%%';
 });
 </script>
 </body>

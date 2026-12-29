@@ -1,0 +1,7 @@
+id,cuenta,fecha,sentido,proveedor,importe,moneda,referencia
+T1,Tarjeta,2027-01-05,salida,Paper Finch,48.00,CAD,PF41
+T2,Tarjeta,2027-01-06,salida,Moon Taxi,18.00,CAD,
+T3,Tarjeta,2027-01-06,salida,Moon Taxi,18.00,CAD,
+T4,Tarjeta,2027-01-07,salida,Blue Pencil,27.50,CAD,BP3
+T5,Tarjeta,2027-01-08,salida,Tiny Desk Print,12.00,CAD,TD9
+T6,Banco,2027-01-08,entrada,Cloud Cart,185.00,CAD,P7

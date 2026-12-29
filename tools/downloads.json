@@ -1,0 +1,21 @@
+{
+  "roles": {
+    "01": {"file": "01-chief-of-staff.zip", "short": "chief-of-staff"},
+    "02": {"file": "02-marketing-assistant.zip", "short": "marketing"},
+    "03": {"file": "03-sales-coordinator.zip", "short": "sales-intake"},
+    "04": {"file": "04-proposal-assistant.zip", "short": "proposals"},
+    "05": {"file": "05-onboarding-coordinator.zip", "short": "onboarding"},
+    "06": {"file": "06-quality-assurance-assistant.zip", "short": "quality-assurance"},
+    "07": {"file": "07-account-management-assistant.zip", "short": "client-care"},
+    "08": {"file": "08-accounts-receivable-assistant.zip", "short": "billing"},
+    "09": {"file": "09-oscar-the-bookkeeper.zip", "short": "oscar-bookkeeping"},
+    "10": {"file": "10-financial-analyst.zip", "short": "finance"},
+    "11": {"file": "11-operations-coordinator.zip", "short": "operations"},
+    "12": {"file": "12-process-analyst.zip", "short": "process-analysis"}
+  },
+  "packs": {
+    "oscar": "oscar-bookkeeper.zip",
+    "all": "all-12-service-business-agents.zip",
+    "picker": "service-business-agents-offline-picker.zip"
+  }
+}

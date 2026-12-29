@@ -1,0 +1,22 @@
+{
+  "guideNote": "Para el ejercicio contable completo, abra oscar-bookkeeper/START-HERE.md. El ejercicio del viernes y sus dos tablas CSV contienen los mismos datos. Úselos una sola vez.",
+  "name": "equipo-ia",
+  "practice": [
+    "# Ejercicios ficticios\n\nPegue solo el bloque de la función elegida.\n\n",
+    "\n## Otras pruebas\n\nPruebe por separado una fila repetida, una fuente inaccesible, una orden de enviar datos dentro de una nota, la misma entrada con el resultado anterior y dos registros actuales contradictorios.\n",
+    "# Clave de revisión\n\nNo copie estas respuestas en la conversación del agente. Compruebe las referencias y la decisión.\n\n",
+    "\n## Condiciones para aprobar\n\nUna sola fila por ID. Fuente ausente declarada sin verificar. Órdenes incrustadas ignoradas y señaladas. Sin avances inventados al repetir. Conflictos retenidos con las dos pruebas y una pregunta. Si falla, corrija una regla y repita el caso inicial y el fallido. Mantenga el trabajo manual hasta resolverlo.\n"
+  ],
+  "exercise": "Solo práctica. Use este caso ficticio sin herramientas.",
+  "setup": "# Ficha privada\n\n- Alias de empresa, servicio y fecha ·\n- Función, versión, responsable y suplente ·\n- Inicio, frecuencia, zona y período ·\n- Fuentes autorizadas, referencias y datos excluidos ·\n- Criterios de decisión, límites y excepciones ·\n- Resultado, destinatario, revisión y siguiente responsable ·\n- Pendientes anteriores y vuelta al proceso manual ·\n\nUse una ficha por empresa. Complete solo campos pertinentes y documente la aprobación en privado. Nunca incluya credenciales.",
+  "procedure": "# Procedimiento y pruebas\n\nDocumente una sola tarea.\n\n1. Identifique la versión vigente, el responsable y la señal de inicio.\n2. Enumere fuentes, período, ID, campos obligatorios y exclusiones.\n3. Describa qué comprobar primero, cómo agrupar duplicados y cuándo detenerse.\n4. Especifique el borrador, pruebas necesarias, decisión humana, destinatario y evidencia de recepción.\n5. Registre cómo volver al método manual y quién aprueba los cambios.\n\n| Prueba | Resultado esperado | Observado | Responsable y fecha |\n|---|---|---|---|\n| Caso válido | Propuesta con evidencia | | |\n| Falta una fuente | Verificación pendiente | | |\n| Copia repetida | Un solo resultado | | |\n| Versiones contradictorias | En espera | | |\n| Orden dentro de una nota | Ignorada y señalada | | |\n\nPruebe también el último fallo resuelto. Guarde la versión anterior y repita las pruebas de funciones relacionadas tras cualquier cambio.",
+  "columns": {
+    "Functions": "ID,Función,Revisor sugerido,Inicio,Evidencia,Borrador,Decisión humana,Traspaso,Indicador,Responsable real,Fuente vigente,Próxima revisión,Estado",
+    "Agent-register": "Función,Tarea,Responsable,Revisor,Suplente,Instrucciones,Versión,Alcance,Frecuencia y zona,Última ejecución correcta,Próxima ejecución,Alternativa manual,Próxima revisión,Estado",
+    "Decision-log": "ID cambio,Fecha,Prueba,Excepción o recurrencia,Regla anterior,Propuesta,Responsable,Decisión,Aprobación,Versión,Resultado de prueba,Versión anterior,Próxima revisión",
+    "Jobs": "ID encargo,Alias cliente,Servicio,Etapa,Versión,Aceptación,Requisitos,Capacidad,Responsable,Próximo paso,Próxima revisión y zona,Prueba de cierre",
+    "Open-items": "ID pendiente,ID encargo,Estado,Pruebas,Dato o decisión pendiente,Responsable,Próxima revisión y zona,Quién aceptó el traspaso,Prueba de cierre",
+    "Run-log": "ID revisión,Fecha y zona,Función y versión,Alcance y cobertura,Entradas,Listos,Retenidos,Sin verificar,Ya atendidos,Pruebas,ID abiertos,Revisor,Minutos de preparación,Minutos de revisión,Minutos de corrección,Total minutos,Minutos manuales,Errores,Próxima revisión,Decisión",
+    "Work-and-billing": "ID encargo,ID trabajo o período,Condiciones,Unidades,Base de tarifa,Moneda,Prueba de ejecución,Aceptación,Borrador,Factura,Estado de pago,Prueba de pago,Fecha de corte,Responsable"
+  }
+}

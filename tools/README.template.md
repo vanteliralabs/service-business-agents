@@ -1,20 +1,22 @@
 # AI agents for service businesses
 
+[Español](#español) · [Français](#français) · [English](#choose-a-role)
+
 Two clients want the last Friday appointment. One signed an old quote. Can your assistant spot the difference before you promise the slot?
 
 Try that exercise with **05 · Onboarding and scheduling**, or pick the job you spend the most time chasing. You can use these instructions in a private AI chat with tools off. No code, connected accounts or GitHub login required.
 
 | I want to… | Start here |
 |---|---|
-| Set up the whole business | **[Download all 12 roles](%%RAW%%all-roles.zip)** and open [SETUP.md](SETUP.md). Includes the fillable workbook, handoffs and tracking sheets. |
-| Choose a few roles | **[Download the offline picker](%%RAW%%picker.zip)**. Unzip and open Choose-agents.html in a desktop browser, check any combination and save your ZIP. |
+| Set up the whole business | **[Download all 12 roles](%%ALL%%)** and open [SETUP.md](SETUP.md). Includes the fillable workbook, handoffs and tracking sheets. |
+| Choose a few roles | **[Download the offline picker](%%PICKER%%)**. Unzip and open Choose-agents.html in a desktop browser, check any combination and save your ZIP. |
 | Try just one | Use a **Download ZIP** link below. Each one includes the role, a fictional example, an answer key and private setup templates. |
-| Set up Oscar for bookkeeping | **[Download Oscar](%%RAW%%oscar-bookkeeper.zip)** or [read the setup guide](oscar-bookkeeper/START-HERE.md). Try six fictional transactions with no bank login. |
+| Set up Oscar for bookkeeping | **[Download Oscar](%%OSCAR%%)** or [read the setup guide](oscar-bookkeeper/START-HERE.md). Try six fictional transactions with no bank login. |
 | Get help choosing | [Open the guided interview](Set-Me-Up.txt). Paste it into a fresh chat and answer one question at a time. |
 
 ## Choose a role
 
-Open a role name to read the instructions first. On a phone, use the individual ZIP links or open a role and copy its instructions.
+Open a role name to read the instructions first. [Browse ZIPs by job title](downloads/by-role/). Each filename starts with the matching role number. On a phone, use the individual ZIP links or open a role and copy its instructions.
 
 %%ROLES%%
 
@@ -32,9 +34,14 @@ A cleaning company might start with **03, 05 and 11** to review enquiries, visit
 
 ### Oscar, your bookkeeping agent
 
-Role 09 includes the complete [FDO Academy Oscar kit](https://fdoacademy.com/free-resources/oscar-bookkeeper/). The [standalone ZIP](%%RAW%%oscar-bookkeeper.zip) contains the same seven files. All GitHub downloads are available without an email address.
+Role 09 includes the complete [FDO Academy Oscar kit](https://fdoacademy.com/free-resources/oscar-bookkeeper/). The [standalone ZIP](%%OSCAR%%) contains the same seven files. All GitHub downloads are available without an email address.
 
 Start with [Oscar’s instructions](oscar-bookkeeper/Oscar.md) and the [fictional Friday review](oscar-bookkeeper/practice/Friday.md). Two identical taxi charges have one receipt between them. Check Oscar’s answer against the [reviewer’s key](oscar-bookkeeper/practice/Answer-key.md), then fill in your [private setup](oscar-bookkeeper/My-setup.md). Oscar prepares drafts. Your bookkeeper handles entries, payments and client communications.
+
+%%EDITIONS%%
+## What would you delegate next?
+
+[Preview six roles planned for Vantelira’s paid package and ask about the one you want](https://vantelira.com/ai-team/#preview). All 12 starter roles above stay free.
 
 ## Keep your copy private
 
